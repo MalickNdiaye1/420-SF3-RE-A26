@@ -27,7 +27,7 @@ class CalculatriceGaz(QMainWindow):
         self.libelle_pression = QLabel("kPa")
         self.libelle_volume = QLabel("L")
         self.libelle_temperature = QComboBox()
-        self.libelle_temperature.addItems(["K","°C","°F"])
+        self.libelle_temperature.addItems(["K", "°C", "°F"])
         self.libelle_moles = QLabel("mol")
 
         self.disposition.addWidget(self.bouton_pression, 0, 0)
@@ -48,6 +48,7 @@ class CalculatriceGaz(QMainWindow):
 
         self.widget.setLayout(self.disposition)
         self.setCentralWidget(self.widget)
+
 
 if __name__ == "__main__":
     app = QApplication()
