@@ -1,10 +1,7 @@
 import json
-from fileinput import filename
-
-from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon, QAction, QKeySequence
 from PySide6.QtWidgets import QApplication, QMainWindow, QMenuBar, QVBoxLayout, QWidget, QMenu, QFileDialog, QLabel, \
-    QLineEdit
+    QLineEdit, QToolBar, QPushButton, QStatusBar
 
 
 class Fenetre(QMainWindow):
@@ -14,6 +11,21 @@ class Fenetre(QMainWindow):
         self.setWindowIcon(QIcon("open-book.png"))
         self.widget_principal = QWidget()
         self.disposition = QVBoxLayout()
+
+        self.barre_outils = QToolBar()
+        self.addToolBar(self.barre_outils)
+        self.bouton = QPushButton()
+        self.bouton.setText("Fichier")
+        self.bouton.clicked.connect(self.ouvrir)
+        self.barre_outils.addWidget(self.bouton)
+
+        self.action_outils = QAction(parent=self)
+        self.action_outils.setText("Action")
+        self.action_outils.triggered.connect(self.action_outils_triggered)
+        self.barre_outils.addAction(self.action_outils)
+
+        self.barre_status = QStatusBar()
+        self.setStatusBar(self.barre_status)
 
         self.barre_menu = QMenuBar()
         self.setMenuBar(self.barre_menu)
@@ -67,9 +79,15 @@ class Fenetre(QMainWindow):
             self.texte.setText("Pas de fichier1")
             return None
 
+    def action_outils_triggered(self):
+        self.setStatusTip("Tu touches la barre d'outils")
+
 
 if __name__ == "__main__":
     app = QApplication()
+    with open("styles.qss") as fichier:
+        config_qss = fichier.read()
+        app.setStyleSheet(config_qss)
     fp = Fenetre()
     fp.show()
     app.exec()
