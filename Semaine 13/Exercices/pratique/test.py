@@ -40,6 +40,7 @@ class Fenetre(QMainWindow):
 
         self.action = QAction(parent=self)
         self.action.setText("Choisir fichier")
+        self.action.setIcon(QIcon("open-book.png"))
         self.action.setShortcut(QKeySequence("Ctrl+Q"))
         self.action.triggered.connect(self.ouvrir)
         self.menu2.addAction(self.action)
